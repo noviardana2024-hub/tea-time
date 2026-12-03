@@ -83,12 +83,12 @@
     <!-- 3. SEGMENTASI -->
     <section class="pane" id="segmen" data-title="Segmentasi Pelanggan">
       <div class="wrap">
-        <div class="head"><h2>Segmentasi Pelanggan</h2><p>Delapan segmen dikelompokkan menurut profil dan kebutuhan fungsional pengguna. Pilih satu segmen untuk melihat hambatan penggunaan dan atribut Kano yang terkait.</p></div>
+        <div class="head"><h2>Segmentasi Pelanggan</h2><p>Delapan segmen pengguna dikelompokkan menurut profil dan kebutuhannya. Pilih satu segmen untuk melihat hambatan penggunaan dan atribut Kano yang terkait.</p></div>
         <div class="two seg2">
           <div id="segs"></div>
           <div class="sticker" id="segPanel"></div>
         </div>
-        <p class="note">Segmentasi merupakan usulan perancang. Kuesioner (n = 100) tidak memisahkan data menurut profil responden, sehingga keterkaitan segmen dengan atribut bersifat analitis dan perlu diverifikasi pada pengumpulan data berikutnya.</p>
+        <p class="note">Segmentasi mengacu pada tabel Target atau Sasaran dalam dokumen revisi. Kuesioner dengan 100 responden tidak memisahkan data menurut profil, sehingga keterkaitan segmen dengan atribut bersifat analitis dan perlu diverifikasi pada pengumpulan data berikutnya.</p>
       </div>
     </section>
 
@@ -108,22 +108,22 @@
     <section class="pane" id="kano" data-title="Kebutuhan Konsumen">
       <div class="wrap">
         <div class="head row">
-          <div><h2>Kebutuhan Konsumen (WHATs)</h2><p>Klasifikasi Model Kano dan koefisien kepuasan (Better, Worse) dari 11 atribut kebutuhan.</p></div>
-          <div class="tog" id="kanoTog" role="tablist"><button role="tab" data-v="tabel" aria-pressed="true">Rekapitulasi</button><button role="tab" data-v="peta" aria-pressed="false">Peta Better&ndash;Worse</button></div>
+          <div><h2>Kebutuhan Konsumen</h2><p>Klasifikasi Model Kano dan koefisien kepuasan Better dan Worse dari 11 atribut kebutuhan.</p></div>
+          <div class="tog" id="kanoTog" role="tablist"><button role="tab" data-v="tabel" aria-pressed="true">Rekapitulasi</button><button role="tab" data-v="peta" aria-pressed="false">Peta Better Worse</button></div>
         </div>
         <div id="kTabel" class="kview">
           <div class="sticker ktable">
             <div class="kh"><span>No</span><span>Atribut</span><span>Proporsi respons</span><span>Kategori</span><span>Better</span><span>Worse</span><span>B + |W|</span></div>
             <div id="krows"></div>
           </div>
-          <div class="klegend"><span><i class="lA"></i>Attractive</span><span><i class="lO"></i>One-dimensional</span><span><i class="lM"></i>Must-be</span><span><i class="lI"></i>Indifferent</span><span class="kn">Reverse dan Questionable tidak diikutkan dalam koefisien.</span></div>
+          <div class="klegend"><span><i class="lA"></i>Attractive</span><span><i class="lO"></i>One-dimensional</span><span><i class="lM"></i>Must-be</span><span><i class="lI"></i>Indifferent</span><span class="kn">Kategori Reverse dan Questionable tidak dihitung dalam koefisien.</span></div>
         </div>
         <div id="kPeta" class="kview" hidden>
           <div class="two kmap">
             <div class="sticker"><svg id="scatter" viewBox="0 0 460 360" role="img" aria-label="Diagram sebar Better terhadap Worse"></svg></div>
             <div class="stack">
               <div class="sticker" id="kdetail"></div>
-              <p class="note">Garis kuadran memakai rata-rata Better (0,502) dan rata-rata |Worse| (0,386). Titik bergaris putus menunjukkan atribut yang kuadrannya berbeda dari kategori modus.</p>
+              <p class="note">Garis kuadran memakai rata rata Better 0,502 dan rata rata |Worse| 0,386. Titik bergaris putus menandai atribut yang kuadrannya berbeda dari kategori terbanyak.</p>
             </div>
           </div>
         </div>
