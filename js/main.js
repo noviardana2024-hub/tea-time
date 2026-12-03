@@ -10,14 +10,14 @@
   /* Kano: jumlah respons per kategori [A, O, M, I, R, Q] (Tabel 2 dokumen).
      Better, Worse, dan B+|W| dihitung ulang dari data ini. */
   var KANO = [
-    { n: "Kenyamanan genggaman", c: [18, 25, 21, 29, 2, 5], d: "Pegangan nyaman dan tidak licin saat memegang dan menikmati teh sehari-hari." },
-    { n: "Aksesibilitas bagi keterbatasan motorik", c: [17, 32, 15, 31, 2, 3], d: "Mug mudah dipegang dan digunakan tanpa tenaga genggam berlebihan atau gerakan tangan rumit." },
+    { n: "Kenyamanan genggaman", c: [18, 25, 21, 29, 2, 5], d: "Pegangan nyaman dan tidak licin saat memegang serta menikmati teh sehari-hari." },
+    { n: "Aksesibilitas bagi keterbatasan motorik", c: [17, 32, 15, 31, 2, 3], d: "Mug mudah dipegang dan digunakan tanpa tenaga genggam berlebihan atau gerakan tangan yang rumit." },
     { n: "Tampilan menarik", c: [25, 17, 7, 48, 1, 2], d: "Bentuk modern dan hasil akhir permukaan yang menarik secara visual." },
     { n: "Mudah dibersihkan", c: [17, 39, 19, 19, 0, 6], d: "Badan mug dan infuser mudah dijangkau sehingga sisa teh mudah dibersihkan." },
     { n: "Minim risiko tumpah", c: [21, 33, 14, 27, 0, 5], d: "Bentuk mug membantu mengendalikan cairan saat diangkat, dipindahkan, dan diminum." },
     { n: "Stabil saat diletakkan", c: [20, 33, 19, 25, 0, 3], d: "Bagian dasar menopang mug dengan baik pada permukaan meja." },
     { n: "Pilihan warna", c: [25, 14, 2, 55, 1, 3], d: "Tersedia variasi warna sesuai preferensi pengguna." },
-    { n: "Keramik food grade, aman microwave", c: [32, 27, 8, 27, 3, 3], d: "Material aman untuk kontak dengan minuman dan sesuai untuk penggunaan microwave." },
+    { n: "Keramik food grade, aman microwave", c: [32, 27, 8, 27, 3, 3], d: "Material aman untuk kontak dengan minuman dan sesuai spesifikasi penggunaan microwave." },
     { n: "Lapisan antislip di dasar", c: [34, 16, 11, 36, 0, 3], d: "Lapisan pada dasar meningkatkan gesekan sehingga mug tidak mudah bergeser." },
     { n: "Dimensi produk", c: [19, 23, 8, 46, 0, 3], d: "Ukuran, kapasitas, dan berat kosong sesuai untuk menyeduh dan menikmati teh." },
     { n: "Sekat infuser built-in", c: [23, 17, 5, 53, 1, 1], d: "Penyaring teh terintegrasi sehingga tidak diperlukan alat penyaring terpisah." }
@@ -59,39 +59,39 @@
      w = indeks atribut KANO terkait, h = kode HOWs, cov = cakupan pada kuesioner */
   var SEG = [
     { g: "Pengguna umum", n: "Mahasiswa",
-      need: "Praktis, cepat, mudah dibawa dan dicuci di lingkungan kos atau kampus.",
-      bar: "Waktu terbatas sehingga cenderung menghindari alat dengan banyak komponen lepasan yang mudah hilang.",
+      need: "Penggunaan praktis dan cepat; mudah dibawa serta dicuci di lingkungan kos atau kampus.",
+      bar: "Waktu terbatas; kecenderungan menghindari alat dengan banyak komponen lepasan yang mudah hilang.",
       w: [3, 9, 10], h: ["H4", "H3"], cov: "ok" },
     { g: "Pengguna umum", n: "Pekerja kantor",
-      need: "Dapat digunakan di meja kerja, tidak berisik atau rumit, dan mudah diseduh ulang.",
-      bar: "Interupsi kerja dan risiko tumpah di dekat perangkat elektronik.",
+      need: "Dapat digunakan di meja kerja secara tenang dan sederhana, serta mudah diseduh ulang.",
+      bar: "Interupsi pekerjaan; risiko tumpah di dekat perangkat elektronik.",
       w: [4, 5, 8], h: ["H5", "H6", "H7"], cov: "ok" },
     { g: "Pengguna umum", n: "Peminum teh harian",
       need: "Konsistensi rasa dan kemudahan mengatur lama seduh.",
-      bar: "Sulit mengetahui kapan saringan harus diangkat tanpa alat bantu waktu.",
+      bar: "Sulit menentukan waktu pengangkatan saringan tanpa alat bantu waktu.",
       w: [10], h: ["H13", "H12"], cov: "part",
-      note: "Pengaturan lama seduh belum menjadi atribut pada kuesioner. Hanya fungsi infuser yang terwakili." },
+      note: "Pengaturan lama seduh belum menjadi atribut pada kuesioner; hanya fungsi infuser yang terwakili." },
     { g: "Pengguna umum", n: "Pengguna produk estetik",
       need: "Desain menarik, personal, dan layak ditampilkan.",
       bar: "Cenderung mengabaikan produk yang tampak generik meskipun fungsional.",
       w: [2, 6], h: ["H8"], cov: "ok" },
     { g: "Kebutuhan khusus (inklusif)", n: "Lansia",
-      need: "Pegangan besar dan stabil, tidak perlu tenaga genggam besar, dan langkah penggunaan sederhana.",
-      bar: "Kekuatan genggam dan koordinasi halus menurun, serta lebih sensitif terhadap permukaan panas.",
+      need: "Pegangan besar dan stabil, tidak memerlukan tenaga genggam besar, dan langkah penggunaan sederhana.",
+      bar: "Penurunan kekuatan genggam dan koordinasi halus; sensitivitas terhadap permukaan panas.",
       w: [0, 1, 5], h: ["H1", "H2", "H6"], cov: "ok" },
     { g: "Kebutuhan khusus (inklusif)", n: "Kekuatan genggam terbatas",
-      need: "Gaya genggam minimal dan mekanisme tanpa gerakan mencubit atau memutar dengan tenaga besar. Contoh: arthritis dan cedera tangan.",
-      bar: "Sulit mengoperasikan mekanisme kecil berpresisi tinggi dan nyeri saat menggenggam pegangan sempit.",
+      need: "Gaya genggam minimal; mekanisme tanpa gerakan mencubit atau memutar dengan tenaga besar. Contoh: arthritis, cedera tangan.",
+      bar: "Sulit mengoperasikan mekanisme kecil berpresisi tinggi; nyeri saat menggenggam pegangan sempit.",
       w: [0, 1], h: ["H1", "H2", "H3"], cov: "ok" },
     { g: "Kebutuhan khusus (inklusif)", n: "Koordinasi atau mobilitas tangan terbatas",
-      need: "Produk stabil saat digenggam bergetar dan toleran terhadap gerakan tidak presisi. Contoh: tremor dan pasca stroke.",
-      bar: "Risiko tumpah air panas akibat tangan tidak stabil dan sulit menyejajarkan komponen kecil.",
+      need: "Stabilitas produk saat digenggam bergetar dan toleransi terhadap gerakan tidak presisi. Contoh: tremor, pasca-stroke.",
+      bar: "Risiko tumpah air panas akibat gerakan tangan tidak stabil; sulit menyejajarkan komponen kecil.",
       w: [4, 5, 8], h: ["H5", "H6", "H7"], cov: "ok" },
     { g: "Kebutuhan khusus (inklusif)", n: "Penglihatan terbatas",
-      need: "Penanda taktil berupa tekstur atau bentuk berbeda, serta indikator audiovisual berkontras tinggi.",
-      bar: "Sulit mengetahui posisi saringan, level air, atau suhu tanpa indikator non visual.",
+      need: "Penanda taktil (tekstur, bentuk berbeda) dan atau indikator audiovisual berkontras tinggi.",
+      bar: "Sulit mengetahui posisi saringan, level air, atau suhu tanpa indikator non-visual.",
       w: [], h: ["H10"], cov: "no",
-      note: "Belum terwakili pada 11 atribut kuesioner dan perlu ditambahkan pada pengumpulan data berikutnya." }
+      note: "Belum terwakili pada 11 atribut kuesioner; perlu ditambahkan pada iterasi pengumpulan data berikutnya." }
   ];
   var COV = { ok: ["Terwakili pada atribut Kano", ""], part: ["Terwakili sebagian", "part"], no: ["Belum terwakili", "no"] };
 
@@ -229,14 +229,14 @@
     $$(".chip", $("#segs")).forEach(function (c) { c.setAttribute("aria-pressed", String(c === b)); });
     var s = SEG[b.dataset.i];
     var ws = s.w.length ? s.w.map(function (i) {
-      return '<span class="rtag">W' + (i + 1) + " " + KANO[i].n + " &middot; " + CATNAME[KANO[i].cat] + "</span>";
+      return '<span class="rtag">W' + (i + 1) + " " + KANO[i].n + " (" + KANO[i].cat + ")</span>";
     }).join("") : '<span class="rtag">Tidak ada atribut yang sesuai</span>';
     var hs = s.h.map(function (c) { return '<span class="rtag">' + c + " " + hoqName(c) + "</span>"; }).join("");
     $("#segPanel").innerHTML =
       "<h3>" + s.n + ' <span class="badge ' + COV[s.cov][1] + '">' + COV[s.cov][0] + "</span></h3>" +
       '<div class="gl">Kebutuhan utama</div><p>' + s.need + "</p>" +
       '<div class="gl">Potensi hambatan penggunaan</div><p>' + s.bar + "</p>" +
-      '<div class="gl">Atribut Kano terkait</div><div class="rel">' + ws + "</div>" +
+      '<div class="gl">Atribut Kano terkait (kategori modus)</div><div class="rel">' + ws + "</div>" +
       '<div class="gl">Karakteristik teknis terkait (HOWs)</div><div class="rel">' + hs + "</div>" +
       (s.note ? '<p style="margin-top:10px;font-style:italic">' + s.note + "</p>" : "");
   });
@@ -299,8 +299,8 @@
     s += '<line y1="' + py(meanB) + '" y2="' + py(meanB) + '" x1="' + L + '" x2="' + (L + W) + '" stroke="#2e4830" stroke-width="1.8" stroke-dasharray="6 4"/>';
     var ql = [["Attractive", L + 8, T + 18, "start"], ["One-dimensional", L + W - 8, T + 18, "end"], ["Indifferent", L + 8, T + H - 10, "start"], ["Must-be", L + W - 8, T + H - 10, "end"]];
     ql.forEach(function (q) { s += '<text x="' + q[1] + '" y="' + q[2] + '" text-anchor="' + q[3] + '" font-size="12.5" font-weight="800" fill="#6e7e3e" opacity=".9">' + q[0] + "</text>"; });
-    s += '<text x="' + (L + W / 2) + '" y="' + (T + H + 36) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#2e4830">|Worse| atau ketidakpuasan bila tidak dipenuhi</text>';
-    s += '<text transform="translate(13 ' + (T + H / 2) + ') rotate(-90)" text-anchor="middle" font-size="12" font-weight="700" fill="#2e4830">Better atau kepuasan bila dipenuhi</text>';
+    s += '<text x="' + (L + W / 2) + '" y="' + (T + H + 36) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#2e4830">|Worse| (ketidakpuasan bila atribut tidak dipenuhi)</text>';
+    s += '<text transform="translate(13 ' + (T + H / 2) + ') rotate(-90)" text-anchor="middle" font-size="12" font-weight="700" fill="#2e4830">Better (kepuasan bila dipenuhi)</text>';
     var fills = { A: "#e2b99a", O: "#6e7e3e", M: "#d08a72", I: "#a9b690" };
     KANO.forEach(function (k, i) {
       var diff = k.quad !== k.cat;
@@ -322,12 +322,12 @@
     var sorted = k.c.slice(0, 4).map(function (v, j) { return [v, CATS[j]]; }).sort(function (a, b) { return b[0] - a[0]; });
     var margin = sorted[0][0] - sorted[1][0];
     var cnt = ["A", "O", "M", "I", "R", "Q"].map(function (key, j) { return "<span>" + key + " " + k.c[j] + "</span>"; }).join("");
-    var diffTxt = k.quad !== k.cat ? " Pada peta Better Worse atribut ini masuk kuadran " + CATNAME[k.quad] + ", berbeda dari kategori terbanyak, sehingga perlu ditafsirkan hati-hati." : " Kuadran pada peta Better Worse sejalan dengan kategori terbanyak.";
+    var diffTxt = k.quad !== k.cat ? " Kuadran Better&ndash;Worse (" + CATNAME[k.quad] + ") berbeda dari kategori modus, sehingga atribut ini perlu ditafsirkan hati-hati." : " Kuadran Better&ndash;Worse sejalan dengan kategori modus.";
     $("#kdetail").innerHTML = "<h3>" + (i + 1) + ". " + k.n + '</h3><span class="tag ' + k.cat + '" style="display:inline-block">' + CATNAME[k.cat] + "</span>" +
       '<p style="margin-top:8px">' + k.d + "</p>" +
       '<div class="kcounts">' + cnt + '</div>' +
-      '<div class="kmeta"><div><b>' + fmt(k.better, 3) + "</b><small>Better</small></div><div><b>" + fmt(-k.worse, 3) + "</b><small>Worse</small></div><div><b>" + fmt(k.p, 3) + "</b><small>B + |W|, peringkat " + k.rank + "</small></div></div>" +
-      "<p>Kategori terbanyak " + CATNAME[sorted[0][1]] + " dengan " + sorted[0][0] + " responden, disusul " + CATNAME[sorted[1][1]] + " dengan " + sorted[1][0] + " responden (selisih " + margin + " dari " + k.total + " responden)." + diffTxt + "</p>";
+      '<div class="kmeta"><div><b>' + fmt(k.better, 3) + "</b><small>Better</small></div><div><b>" + fmt(-k.worse, 3) + "</b><small>Worse</small></div><div><b>" + fmt(k.p, 3) + "</b><small>B+|W| (#" + k.rank + ")</small></div></div>" +
+      "<p>Frekuensi modus " + sorted[0][1] + " = " + sorted[0][0] + ", tertinggi kedua " + sorted[1][1] + " = " + sorted[1][0] + " (selisih " + margin + "; n = " + k.total + ")." + diffTxt + "</p>";
   }
   drawScatter(); selectKano(3);
 
