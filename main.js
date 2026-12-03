@@ -31,7 +31,7 @@
 
   /* koleksi */
   $("#shelf").innerHTML = COLORS.map(function (c, i) {
-    return '<div class="sticker item' + '"><img src="assets/img/' + c.img + '.webp" alt="' + c.name + '"><h3>' + c.name + '</h3><button class="btn alt" data-i="' + i + '">Tampilkan di model 3D</button></div>';
+    return '<div class="sticker item tilt-' + "abc"[i % 3] + '"><img src="assets/img/' + c.img + '.webp" alt="' + c.name + '"><h3>' + c.name + '</h3><button class="btn alt" data-i="' + i + '">Lihat di 3D</button></div>';
   }).join("");
   $("#shelf").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
@@ -41,10 +41,10 @@
   /* ---------- komponen produk ---------- */
   var USERS = [
     ["Badan cangkir", "Keramik dengan lapisan akhir matte."],
-    ["Pegangan ergonomis", "Satu pegangan terintegrasi. Diameternya (H1) disesuaikan dengan antropometri tangan pengguna."],
-    ["Infuser bawaan", "Penyaring teh dari material yang aman untuk kontak dengan makanan; memisahkan daun teh dari seduhan."],
+    ["Pegangan ergonomis", "Satu pegangan terintegrasi. Diameternya disesuaikan dengan ukuran tangan pengguna."],
+    ["Infuser bawaan", "Penyaring teh dari material yang aman untuk kontak makanan. Memisahkan daun teh dari minuman."],
     ["Tutup keramik", "Membantu mempertahankan suhu teh selama penyeduhan."],
-    ["Cincin silikon antiselip", "Terpasang pada bagian alas untuk mengurangi pergeseran produk di permukaan."]
+    ["Cincin silikon antiselip", "Di bagian bawah, supaya mug tidak mudah bergeser di meja."]
   ];
   $("#users").innerHTML = USERS.map(function (u, i) { return '<button class="chip" data-i="' + i + '">' + u[0] + "</button>"; }).join("");
   $("#users").addEventListener("click", function (e) {
@@ -58,12 +58,12 @@
 
   /* ---------- proses ---------- */
   var STEPS = [
-    ["Pengumpulan data", "Kuesioner daring (Google Forms) kepada 100 calon pengguna, memuat 11 atribut kebutuhan konsumen."],
-    ["Klasifikasi Kano", "Setiap atribut diklasifikasikan sebagai Indifferent, One-dimensional, atau Attractive, disertai nilai prioritas B+W."],
-    ["Planning matrix", "Tingkat kepentingan dan kepuasan dibandingkan dengan produk pembanding untuk memperoleh bobot setiap kebutuhan."],
-    ["Karakteristik teknis", "Penetapan 13 karakteristik teknis (H1 sampai H13) yang dapat diukur dan dirancang."],
-    ["Relationship matrix", "Hubungan kebutuhan dan karakteristik teknis dinilai dengan skala 9, 3, dan 1. Roof of HoQ digunakan untuk melihat keterkaitan dan potensi trade-off antarkarakteristik."],
-    ["Prioritas teknis", "Nilai Pj setiap karakteristik dinormalisasi menjadi persentase, kemudian diurutkan."]
+    ["Kumpulkan suara pengguna", "Kuesioner Google Forms ke 100 calon pengguna, berisi 11 atribut kebutuhan."],
+    ["Klasifikasi Kano", "Tiap atribut digolongkan Indifferent, One-dimensional, atau Attractive, lengkap dengan nilai prioritas B+W."],
+    ["Susun planning matrix", "Tingkat kepentingan dan kepuasan, dibandingkan dengan produk pembanding, jadi bobot tiap kebutuhan."],
+    ["Tentukan karakteristik teknis", "13 karakteristik (H1 sampai H13) yang bisa diukur dan dirancang."],
+    ["Hubungkan kebutuhan dan teknis", "Relationship matrix dengan skala 9, 3, 1. Roof dipakai untuk melihat mana yang saling mendukung dan mana yang berpotensi bertentangan."],
+    ["Hitung prioritas", "Nilai Pj tiap karakteristik dinormalisasi jadi persen, lalu diurutkan."]
   ];
   var cur = 0, stepsEl = $("#steps");
   stepsEl.innerHTML = STEPS.map(function (s, i) { return (i ? "<i></i>" : "") + '<button class="step" data-i="' + i + '" aria-label="' + s[0] + '">' + (i + 1) + "</button>"; }).join("");
@@ -99,7 +99,7 @@
     var list = KANO.filter(function (k) { return !off[k[1]] && k[0].toLowerCase().indexOf(q) > -1; });
     $("#rows").innerHTML = list.length ? list.map(function (k) {
       return '<li><button class="kr" aria-expanded="false"><span>' + k[0] + '</span><span class="tag ' + k[1] + '">' + LABEL[k[1]] + '</span></button><div class="kd" hidden>' + k[4] + "<br><b>Prioritas B+W " + fmt(k[2], 3) + " &middot; bobot " + k[3] + "%</b></div></li>";
-    }).join("") : '<li class="empty">Atribut tidak ditemukan.</li>';
+    }).join("") : '<li class="empty">Nggak ada yang cocok. Coba kata lain.</li>';
   }
   $("#rows").addEventListener("click", function (e) {
     var b = e.target.closest(".kr"); if (!b) return;
@@ -114,19 +114,19 @@
 
   /* ---------- HoQ (Tabel 3 dan 5 laporan), urut dari prioritas tertinggi ---------- */
   var HOQ = [
-    ["H12", "Diameter bukaan mug", 14.3, 3.16, "mm", "Lebih besar, dengan batas desain", "Bukaan yang lebih lebar memudahkan akses untuk menuang dan membersihkan bagian dalam mug, dengan tetap mempertimbangkan kapasitas dan fungsi infuser."],
-    ["H13", "Luas lubang saringan infuser", 10.4, 2.31, "mm²", "Dioptimalkan sesuai fungsi penyaringan", "Memengaruhi aliran air dan kemampuan menahan partikel teh; ukurannya perlu disesuaikan dengan jenis teh."],
-    ["H7", "Koefisien gesek alas", 9.2, 2.05, "-", "Lebih besar", "Koefisien gesek yang lebih tinggi mengurangi kemungkinan mug bergeser di atas meja."],
-    ["H1", "Diameter pegangan", 9.2, 2.04, "mm", "Disesuaikan dengan antropometri tangan", "Ukuran yang sesuai dengan dimensi tangan membantu mug digenggam dengan nyaman."],
-    ["H9", "Kesesuaian material dengan standar kontak pangan", 9.0, 2.01, "status uji", "Memenuhi standar", "Material yang bersentuhan dengan minuman perlu memenuhi persyaratan keamanan kontak pangan."],
-    ["H6", "Diameter alas mug", 8.8, 1.95, "mm", "Dioptimalkan untuk stabilitas", "Alas yang lebih lebar dapat meningkatkan stabilitas, tetapi perlu disesuaikan dengan dimensi produk."],
-    ["H5", "Laju kebocoran", 7.7, 1.71, "mL/menit", "Lebih kecil (menuju nol)", "Menunjukkan kemampuan tutup dan sambungan mug mencegah cairan keluar."],
-    ["H2", "Gaya untuk menggenggam atau mengoperasikan mug", 7.5, 1.66, "N", "Lebih kecil", "Gaya yang lebih rendah memudahkan penggunaan, khususnya bagi pengguna dengan keterbatasan kekuatan atau kemampuan motorik tangan."],
-    ["H4", "Waktu pembersihan", 7.4, 1.65, "detik", "Lebih kecil", "Mengukur kemudahan pembersihan mug dan komponen infuser setelah digunakan."],
-    ["H8", "Jumlah pilihan warna", 6.8, 1.50, "varian", "Lebih banyak", "Variasi warna memberi pilihan sesuai preferensi visual, dengan tetap mempertimbangkan biaya produksi dan permintaan pasar."],
-    ["H3", "Massa kosong produk", 6.5, 1.45, "g", "Lebih kecil", "Massa yang lebih rendah meringankan beban saat mug diangkat dan dibawa."],
-    ["H11", "Perubahan suhu minuman setelah durasi tertentu", 2.3, 0.51, "°C", "Selisih lebih kecil dari target", "Mengevaluasi kemampuan mug mempertahankan suhu minuman. Bobot relatifnya kecil, tetapi bukan berarti karakteristik ini dapat diabaikan."],
-    ["H10", "Galat indikator suhu", 0.9, 0.19, "°C", "Lebih kecil", "Menunjukkan kedekatan suhu pada indikator dengan suhu minuman sebenarnya. Bobot relatifnya paling kecil, tetapi bukan berarti tidak diperlukan."]
+    ["H12", "Diameter bukaan mug", 14.3, 3.16, "mm", "Lebih besar, dengan batas desain", "Bukaan lebar memudahkan menuang, menjangkau, dan membersihkan bagian dalam, tetap menimbang kapasitas dan infuser."],
+    ["H13", "Luas lubang saringan infuser", 10.4, 2.31, "mm²", "Dioptimalkan sesuai fungsi penyaringan", "Memengaruhi aliran air dan kemampuan menahan partikel teh, jadi perlu disesuaikan dengan jenis teh."],
+    ["H7", "Koefisien gesek alas", 9.2, 2.05, "-", "Lebih besar", "Gesekan yang lebih tinggi membantu mug tidak mudah bergeser di meja."],
+    ["H1", "Diameter pegangan", 9.2, 2.04, "mm", "Disesuaikan dengan antropometri tangan", "Ukuran yang pas dengan tangan bikin mug nyaman digenggam."],
+    ["H9", "Kesesuaian material dengan standar kontak pangan", 9.0, 2.01, "status uji", "Memenuhi standar", "Material yang bersentuhan dengan minuman perlu aman untuk kontak pangan."],
+    ["H6", "Diameter alas mug", 8.8, 1.95, "mm", "Dioptimalkan untuk stabilitas", "Alas yang lebih lebar bisa lebih stabil, tapi tetap harus pas dengan dimensi produk."],
+    ["H5", "Laju kebocoran", 7.7, 1.71, "mL/menit", "Lebih kecil (menuju nol)", "Mengukur kemampuan tutup dan sambungan menahan cairan keluar."],
+    ["H2", "Gaya untuk menggenggam atau mengoperasikan mug", 7.5, 1.66, "N", "Lebih kecil", "Gaya yang lebih rendah memudahkan pengguna dengan kekuatan atau motorik tangan terbatas."],
+    ["H4", "Waktu pembersihan", 7.4, 1.65, "detik", "Lebih kecil", "Mengukur seberapa mudah mug dan infuser dibersihkan."],
+    ["H8", "Jumlah pilihan warna", 6.8, 1.50, "varian", "Lebih banyak", "Memberi pilihan visual, dengan tetap menimbang biaya produksi dan permintaan pasar."],
+    ["H3", "Massa kosong produk", 6.5, 1.45, "g", "Lebih kecil", "Makin ringan, makin enak diangkat dan dibawa."],
+    ["H11", "Perubahan suhu minuman setelah durasi tertentu", 2.3, 0.51, "°C", "Selisih lebih kecil dari target", "Mengukur kemampuan mug menjaga suhu minuman. Bobotnya kecil, tapi bukan berarti boleh diabaikan."],
+    ["H10", "Galat indikator suhu", 0.9, 0.19, "°C", "Lebih kecil", "Seberapa dekat suhu di indikator dengan suhu minuman sebenarnya. Bobotnya paling kecil, tapi bukan berarti tidak perlu."]
   ];
   $("#bars").innerHTML = HOQ.map(function (h, i) {
     return '<button class="bar' + (i > 5 ? " x" : "") + '" data-i="' + i + '"><span>' + h[1] + '</span><span class="t"><span class="f" style="display:block" data-w="' + h[2] / 14.3 * 100 + '"></span></span><b>' + fmt(h[2], 1) + "%</b></button>";
@@ -135,48 +135,21 @@
     var b = e.target.closest(".bar"); if (!b) return;
     [].forEach.call($("#bars").children, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
     var h = HOQ[b.dataset.i];
-    $("#detail").innerHTML = "<h3>" + h[0] + ": " + h[1] + "</h3><p><b>" + fmt(h[2], 1) + "% &middot; Pj " + fmt(h[3], 2) + " &middot; peringkat ke-" + (+b.dataset.i + 1) + "</b><br>Satuan: " + h[4] + ". Arah pengembangan: " + h[5] + ".</p><p style='margin-top:8px'>" + h[6] + "</p>";
+    $("#detail").innerHTML = "<h3>" + h[0] + ": " + h[1] + "</h3><p><b>" + fmt(h[2], 1) + "% &middot; Pj " + fmt(h[3], 2) + " &middot; peringkat " + (+b.dataset.i + 1) + "</b><br>Satuan: " + h[4] + ". Arah: " + h[5] + ".</p><p style='margin-top:8px'>" + h[6] + "</p>";
   });
   $("#bars").firstChild.click();
   $("#more").onclick = function () {
-    var t = $("#bars"); t.classList.toggle("all"); this.textContent = t.classList.contains("all") ? "Ringkas" : "Tampilkan seluruh karakteristik";
+    var t = $("#bars"); t.classList.toggle("all"); this.textContent = t.classList.contains("all") ? "Tutup" : "Lihat semua 13";
   };
 
   /* ---------- saran (Bab IV laporan) ---------- */
   var DIRS = [
-    ["Kemudahan pembersihan dan akses", "H12 diameter bukaan mug (14,3%) dan H4 waktu pembersihan (7,4%). Bukaan dirancang agar bagian dalam mug dan infuser mudah dijangkau serta dibersihkan."],
-    ["Fungsi penyaringan", "H13 luas total lubang saringan (10,4%). Ukuran lubang dioptimalkan terhadap jenis teh agar penyaringan efektif dan infuser tetap mudah dibersihkan."],
-    ["Kestabilan", "H7 koefisien gesek alas (9,2%) dan H6 diameter alas (8,8%). Cincin silikon antiselip dan luas bidang tumpu dievaluasi bersama."],
-    ["Kenyamanan genggaman", "H1 diameter pegangan (9,2%), H2 gaya genggam (7,5%), dan H3 massa produk (6,5%). Disesuaikan dengan antropometri tangan dan pengguna dengan kemampuan motorik beragam."],
-    ["Keamanan material dan kebocoran", "H9 kesesuaian material dengan standar kontak pangan (9,0%) dan H5 laju kebocoran (7,7%)."],
-    ["Validasi dan spesifikasi", "Pembuatan prototipe dan pengujian langsung, penetapan nilai target (diameter bukaan, diameter pegangan, massa, luas lubang saringan), serta pengumpulan data dari responden yang lebih beragam, khususnya pengguna dengan keterbatasan motorik."]
+    ["Fokus ke bukaan dan saringan", "Rancang diameter bukaan mug dan luas lubang saringan lebih dulu, sambil menimbang kemudahan pakai, efektivitas saring, kapasitas, dan kemudahan bersih."],
+    ["Uji prototipe", "Buat prototipe lalu uji nyaman pegangan, kestabilan, risiko bocor, kemudahan bersih, dan keamanan material."],
+    ["Data pengguna lebih beragam", "Libatkan responden yang lebih bervariasi, terutama pengguna dengan keterbatasan motorik."],
+    ["Target spesifikasi terukur", "Tetapkan nilai target untuk diameter bukaan, diameter pegangan, massa produk, dan luas lubang saringan."]
   ];
-  $("#dirs").innerHTML = DIRS.map(function (d, i) { return '<details class="sticker' + '"><summary>' + d[0] + "</summary><p>" + d[1] + "</p></details>"; }).join("");
-
-  /* ---------- segmentasi pelanggan ---------- */
-  var SEG = [
-    ["Profil pengguna", "Mahasiswa", "Mengutamakan kepraktisan: mug mudah dibawa dan mudah dicuci.", [3, 9], ["H4", "H3"]],
-    ["Profil pengguna", "Pekerja kantor", "Penggunaan sederhana di meja kerja dengan risiko tumpah yang minim.", [4, 5], ["H5", "H6", "H7"]],
-    ["Profil pengguna", "Lansia", "Membutuhkan pegangan yang mudah digenggam, alas yang stabil, dan langkah penggunaan yang sederhana.", [0, 1, 5], ["H1", "H2", "H6"]],
-    ["Perilaku", "Peminum teh harian", "Menghendaki hasil seduhan yang konsisten dan penyaringan yang andal.", [10], ["H13", "H12"]],
-    ["Perilaku", "Pengguna produk estetik", "Memperhatikan tampilan produk dan pilihan warna yang sesuai preferensi pribadi.", [2, 6], ["H8"]],
-    ["Kebutuhan khusus", "Keterbatasan kekuatan genggaman", "Memerlukan produk yang dapat dioperasikan dengan gaya genggam minimal.", [1], ["H1", "H2", "H3"]],
-    ["Kebutuhan khusus", "Keterbatasan koordinasi tangan atau penglihatan", "Memerlukan stabilitas produk, petunjuk yang jelas, dan interaksi yang mudah.", [1, 5], ["H6", "H7"]]
-  ];
-  var groups = [];
-  SEG.forEach(function (s, i) { if (groups.indexOf(s[0]) < 0) groups.push(s[0]); });
-  $("#segs").innerHTML = groups.map(function (g) {
-    return '<div class="gl">' + g + '</div><div class="users">' + SEG.map(function (s, i) { return s[0] === g ? '<button class="chip" data-i="' + i + '">' + s[1] + "</button>" : ""; }).join("") + "</div>";
-  }).join("");
-  $("#segs").addEventListener("click", function (e) {
-    var b = e.target.closest(".chip"); if (!b) return;
-    [].forEach.call($("#segs").querySelectorAll(".chip"), function (c) { c.setAttribute("aria-pressed", String(c === b)); });
-    var s = SEG[b.dataset.i];
-    var hs = s[4].map(function (c) { var h = HOQ.filter(function (x) { return x[0] === c; })[0]; return '<span class="rtag">' + c + " " + h[1] + "</span>"; }).join("");
-    var ws = s[3].map(function (i) { return '<span class="rtag">W' + (i + 1) + " " + KANO[i][0] + "</span>"; }).join("");
-    $("#segPanel").innerHTML = "<h3>" + s[1] + "</h3><p>" + s[2] + '</p><div class="gl" style="margin-top:16px">Kebutuhan terkait (WHATs)</div><div class="rel">' + ws + '</div><div class="gl" style="margin-top:14px">Karakteristik teknis terkait (HOWs)</div><div class="rel">' + hs + "</div>";
-  });
-  $("#segs").querySelector(".chip").click();
+  $("#dirs").innerHTML = DIRS.map(function (d, i) { return '<details class="sticker tilt-' + "abc"[i % 3] + '"><summary>' + d[0] + "</summary><p>" + d[1] + "</p></details>"; }).join("");
 
   /* ---------- hint prototype ---------- */
   $("#stage").addEventListener("pointerdown", function () { $("#hint").classList.add("gone"); }, { once: true });
