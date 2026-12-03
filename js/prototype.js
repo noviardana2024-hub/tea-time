@@ -354,6 +354,7 @@
   /* ---------- Ukuran & loop ---------- */
   function resize() {
     var w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;   // tab prototype masih tersembunyi: lewati agar aspect tidak menjadi NaN
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     // pastikan seluruh mug (lebar ~140 mm) muat di layar sempit
