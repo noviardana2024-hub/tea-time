@@ -25,16 +25,15 @@ p{margin:0}
 /* ---------- menu ---------- */
 .menu{height:100dvh;padding:clamp(14px,3vh,26px) 18px;display:flex;flex-direction:column;gap:clamp(10px,2.4vh,24px);background:var(--cream);border-right:3px solid var(--green);overflow:auto}
 .menu .logo{width:150px}
-.menu nav{display:grid;gap:clamp(3px,.7vh,6px)}
-.menu nav button{--h:clamp(38px,5.6vh,46px);display:flex;align-items:center;gap:11px;height:var(--h);padding:0 12px 0 10px;font:700 13.5px/1.18 var(--body);text-wrap:balance;border:1.5px solid transparent;background:transparent;border-radius:14px;color:var(--green);text-align:left;transition:background .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease,transform .25s ease}
-.menu nav i{font:600 12px/1 var(--display);font-style:normal;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--sage);display:grid;place-items:center;flex:none;color:var(--olive);background:var(--paper);transition:background .25s ease,border-color .25s ease,color .25s ease}
-.menu nav button:hover:not(.on){background:rgba(169,182,144,.26);transform:translateX(2px)}
+.menu nav{display:grid;gap:4px}
+.menu nav button{display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;font:700 13px/1.15 var(--body);text-wrap:balance;border:1px solid transparent;background:transparent;border-radius:12px;color:var(--green);text-align:left;transition:background .25s ease,border-color .25s ease,box-shadow .25s ease}
+.menu nav i{font:700 11.5px/1 var(--body);font-style:normal;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--sage);display:grid;place-items:center;flex:none;color:var(--olive);transition:background .25s ease,border-color .25s ease,color .25s ease}
+.menu nav button:hover:not(.on){background:rgba(169,182,144,.22)}
 .menu nav button:hover:not(.on) i{border-color:var(--olive)}
-.menu nav button.on{background:var(--mist);border-color:var(--sage);color:var(--green);box-shadow:2px 2px 0 var(--sage)}
+.menu nav button.on{background:var(--mist);border-color:var(--sage);box-shadow:inset 3px 0 0 var(--olive)}
 .menu nav button.on i{background:var(--green);border-color:var(--green);color:var(--cream)}
 .menu nav button.proto{border-style:dashed;border-color:var(--sage)}
-.menu nav button.proto:hover:not(.on){border-color:var(--olive)}
-.menu nav button.proto.on{border-style:solid;border-color:var(--sage)}
+.menu nav button.proto.on{border-style:solid}
 .menu .by{margin-top:auto;font-size:14px;line-height:1.4;color:var(--green)}
 
 /* ---------- kerangka satu tampilan ---------- */
@@ -220,7 +219,7 @@ main{min-width:0;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) var
 /* ---------- layar sempit atau pendek ---------- */
 @media(max-height:680px){
   body{font-size:14px}
-  .menu nav button{font-size:13px;--h:clamp(36px,5.4vh,40px)}
+  .menu nav button{height:36px}
   .menu .logo{width:120px}
 }
 @media(max-width:1000px){
