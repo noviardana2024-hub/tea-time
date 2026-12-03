@@ -352,39 +352,17 @@
   tea.visible = true;
 
   /* ---------- Ukuran & loop ---------- */
- 
-var cameraReady = false;
-
-function resize() {
-  var w = stage.clientWidth;
-  var h = stage.clientHeight;
-
-  if (w <= 0 || h <= 0) return;
-
-  renderer.setSize(w, h, false);
-  camera.aspect = w / h;
-
-  FRAME_H = Math.max(
-    150,
-    150 / Math.min(1, camera.aspect * 0.95)
-  );
-
-  camera.updateProjectionMatrix();
-
-  if (!cameraReady) {
-    camera.position.copy(
-      controls.target.clone().add(
-        DIRS.iso.clone().normalize().multiplyScalar(distFor())
-      )
-    );
-
-    cameraReady = true;
+  function resize() {
+    var w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    // pastikan seluruh mug (lebar ~140 mm) muat di layar sempit
+    FRAME_H = Math.max(150, 150 / Math.min(1, camera.aspect * 0.95));
+    camera.updateProjectionMatrix();
   }
-}
-
-new ResizeObserver(resize).observe(stage);
-window.addEventListener("resize", resize);
-resize();
+  new ResizeObserver(resize).observe(stage);
+  resize();
+  camera.position.copy(controls.target).add(DIRS.iso.clone().normalize().multiplyScalar(distFor()));
 
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
