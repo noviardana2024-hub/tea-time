@@ -3,190 +3,170 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tea Time | Secangkir untuk Semua</title>
+<title>Tea Time | Ceramic Infuser Mug</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gluten:wght@500;600&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Gluten:wght@500;600&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <aside class="menu">
   <img class="logo" src="assets/img/logo-tea-time.png" alt="Tea Time">
-  <nav id="nav" aria-label="Menu utama"></nav>
-  <div class="by formal">Program Studi Teknik Industri<br>Universitas Negeri Yogyakarta<br>2026</div>
+  <nav id="nav">
+    <a href="#beranda"><svg viewBox="0 0 26 10"><path d="M2 6c3-6 6-6 9 0s6 6 9 0 3-3 4-2"/></svg>Beranda</a>
+    <a href="#produk"><svg viewBox="0 0 26 10"><path d="M2 6c3-6 6-6 9 0s6 6 9 0 3-3 4-2"/></svg>Deskripsi Produk</a>
+    <a href="#segmen"><svg viewBox="0 0 26 10"><path d="M2 6c3-6 6-6 9 0s6 6 9 0 3-3 4-2"/></svg>Segmentasi Pelanggan</a>
+    <a href="#proses"><svg viewBox="0 0 26 10"><path d="M2 6c3-6 6-6 9 0s6 6 9 0 3-3 4-2"/></svg>Metodologi</a>
+    <a href="#kano"><svg viewBox="0 0 26 10"><path d="M2 6c3-6 6-6 9 0s6 6 9 0 3-3 4-2"/></svg>Kebutuhan Konsumen</a>
+    <a href="#hoq"><svg viewBox="0 0 26 10"><path d="M2 6c3-6 6-6 9 0s6 6 9 0 3-3 4-2"/></svg>Prioritas Teknis</a>
+    <a href="#arah"><svg viewBox="0 0 26 10"><path d="M2 6c3-6 6-6 9 0s6 6 9 0 3-3 4-2"/></svg>Fokus Pengembangan</a>
+    <a href="#koleksi"><svg viewBox="0 0 26 10"><path d="M2 6c3-6 6-6 9 0s6 6 9 0 3-3 4-2"/></svg>Varian Warna</a>
+    <a class="proto" href="#prototype"><svg viewBox="0 0 26 10"><path d="M2 6c3-6 6-6 9 0s6 6 9 0 3-3 4-2"/></svg>Prototype 3D</a>
+    </nav>
+  <div class="by">Program Studi Teknik Industri<br>Universitas Negeri Yogyakarta</div>
 </aside>
 
 <main>
-  <div class="panes" id="panes">
+  <section class="hero" id="beranda">
+    <div class="wrap">
+      <div>
+        <h1>Tea Time Infuser Mug<span>Perancangan dan Pengembangan Produk dengan Metode Quality Function Deployment (QFD)</span></h1>
+        <p class="lead">Cangkir keramik dengan infuser terintegrasi untuk menyeduh teh daun lepas. Rancangan disusun dari kebutuhan 100 calon pengguna dan diterjemahkan ke dalam karakteristik teknis melalui House of Quality.</p>
+        <div class="cta"><a class="btn" href="#prototype">Lihat Prototype 3D</a><a class="btn alt" href="#proses">Metodologi</a></div>
+      </div>
+      <div class="mugbox">
+        <img id="heroMug" src="assets/img/mug-charcoal-olive.webp" alt="Tea Time Infuser Mug">
+        <div class="dots" id="heroDots"></div>
+        <div class="cname" id="cname"></div>
+      </div>
+    </div>
+    <div class="wrap stats">
+      <div class="stat sticker"><b data-n="100">0</b><span>Responden</span></div>
+      <div class="stat sticker"><b data-n="11">0</b><span>Atribut kebutuhan (WHATs)</span></div>
+      <div class="stat sticker"><b data-n="13">0</b><span>Karakteristik teknis (HOWs)</span></div>
+      <div class="stat sticker"><b data-n="4">0</b><span>Varian warna</span></div>
+    </div>
+  </section>
 
-    <!-- 1. BERANDA -->
-    <section class="pane hero" id="beranda" data-title="Beranda">
-      <div class="wrap">
-        <div class="hero-grid">
-          <div>
-            <p class="eyebrow">Tea Time Infuser Mug</p>
-            <h1>Secangkir untuk Semua</h1>
-            <p class="sub">Perancangan cangkir seduh keramik inklusif dengan pendekatan Model Kano dan Quality Function Deployment (QFD).</p>
-            <p class="lead">Infuser terintegrasi pada cangkir keramik untuk menyeduh teh daun lepas. Rancangan disusun dari preferensi 100 calon pengguna, kemudian diterjemahkan ke dalam karakteristik teknis melalui House of Quality.</p>
-            <div class="cta"><button class="btn" data-go="produk">Mulai</button><button class="btn alt" data-go="prototype">Lihat Prototype 3D</button></div>
-          </div>
-          <div class="mugbox">
-            <img id="heroMug" src="assets/img/mug-charcoal-olive.webp" alt="Tea Time Infuser Mug">
-            <div class="dots" id="heroDots"></div>
-            <div class="cname" id="cname"></div>
-          </div>
+  <section id="produk">
+    <div class="wrap">
+      <div class="head"><h2>Deskripsi Produk</h2><p>Cangkir teh dengan infuser terintegrasi yang memudahkan penyeduhan teh daun lepas (loose leaf tea) tanpa alat penyaring terpisah.</p></div>
+      <div class="two">
+        <div class="issues">
+          <div class="sticker"><h3>Material</h3><p>Badan cangkir, pegangan, dan tutup menggunakan keramik dengan lapisan akhir matte.</p></div>
+          <div class="sticker"><h3>Fungsi</h3><p>Wadah minum sekaligus alat penyeduh. Infuser memisahkan daun teh dari minuman, dan tutup membantu mempertahankan suhu selama penyeduhan.</p></div>
+          <div class="sticker"><h3>Konteks penggunaan</h3><p>Aktivitas minum teh sehari-hari di rumah maupun di tempat kerja.</p></div>
         </div>
-        <div class="stats">
-          <div class="stat sticker"><b>100</b><span>Responden</span></div>
-          <div class="stat sticker"><b>11</b><span>Atribut kebutuhan (WHATs)</span></div>
-          <div class="stat sticker"><b>13</b><span>Karakteristik teknis (HOWs)</span></div>
-          <div class="stat sticker"><b>4</b><span>Varian warna</span></div>
-        </div>
-        <div class="credit formal">
-          <div class="cl"><img src="assets/img/logo-uny.png" alt="Universitas Negeri Yogyakarta"><img src="assets/img/logo-teknik-industri.png" alt="Teknik Industri"></div>
-          <div class="cc">
-            <p><strong>Disusun oleh:</strong> Anggita Istiqomah (24051430088), Novi Ardana (24051430096), Adelina Situmorang (24051430112)</p>
-            <p><strong>Dosen Pengampu:</strong> Dr. Broto Widya Hartanto, S.T., M.M., M.Sc. dan Perdana Suteja Putra, S.T., M.T.</p>
-            <p>Program Studi Teknik Industri, Fakultas Teknik, Universitas Negeri Yogyakarta, 2026</p>
-          </div>
+        <div>
+          <h3 style="margin-bottom:14px">Komponen produk</h3>
+          <div class="users" id="users"></div>
+          <div class="sticker bubble" id="bubble"></div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 2. PRODUK -->
-    <section class="pane" id="produk" data-title="Deskripsi Produk">
-      <div class="wrap">
-        <div class="head"><h2>Deskripsi Produk</h2><p>Cangkir teh dengan infuser terintegrasi yang memungkinkan penyeduhan teh daun lepas (loose leaf tea) tanpa alat penyaring terpisah.</p></div>
-        <div class="two">
-          <div class="stack">
-            <h3>Permasalahan desain</h3>
-            <div class="sticker prob"><b>Genggaman</b><p>Pegangan yang tipis menuntut presisi jari dan menyulitkan pengguna dengan kekuatan genggam terbatas.</p></div>
-            <div class="sticker prob"><b>Stabilitas</b><p>Dasar yang sempit menurunkan kestabilan mug saat diletakkan.</p></div>
-            <div class="sticker prob"><b>Risiko tumpah</b><p>Bibir mug yang terbuka meningkatkan peluang tumpahan saat diangkat dan diminum.</p></div>
-            <p class="quote">Permasalahan utama tidak terletak pada pengguna, melainkan pada desain yang belum cukup inklusif terhadap keragaman kebutuhan dan kemampuan.</p>
+  <section class="alt" id="segmen">
+    <div class="wrap">
+      <div class="head"><h2>Segmentasi Pelanggan</h2><p>Segmen dikelompokkan berdasarkan profil, perilaku, dan kebutuhan khusus pengguna. Pilih satu segmen untuk melihat kebutuhan dan karakteristik teknis yang terkait.</p></div>
+      <div class="two">
+        <div id="segs"></div>
+        <div class="sticker" id="segPanel"></div>
+      </div>
+      <p class="note">Segmentasi ini merupakan usulan perancang. Kuesioner terhadap 100 responden belum memisahkan data berdasarkan profil, sehingga keterkaitan segmen dengan kebutuhan perlu diverifikasi pada pengumpulan data berikutnya.</p>
+    </div>
+  </section>
+
+  <section id="proses">
+    <div class="wrap">
+      <div class="head"><h2>Metodologi</h2><p>Tahapan penyusunan House of Quality (HoQ) dari pengumpulan data hingga penentuan prioritas teknis.</p></div>
+      <div class="steps" id="steps"></div>
+      <div class="sticker stepcard">
+        <div><h3 id="stepT"></h3><p id="stepP"></p></div>
+        <div class="nextbtns"><button id="prev" aria-label="Sebelumnya">&larr;</button><button id="next" aria-label="Berikutnya">&rarr;</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="kano">
+    <div class="wrap">
+      <div class="head"><h2>Kebutuhan Konsumen (WHATs)</h2><p>Klasifikasi Kano dan nilai prioritas (B+W) dari 11 atribut kebutuhan. Pilih kategori untuk menyaring, atau pilih atribut untuk melihat rinciannya.</p></div>
+      <div class="two">
+        <div>
+          <div class="seg" id="seg">
+            <button class="I" data-k="I" style="flex:6">Indifferent 6</button>
+            <button class="O" data-k="O" style="flex:4">One-dimensional 4</button>
+            <button class="A" data-k="A" style="flex:1.1" title="Attractive">1</button>
           </div>
-          <div class="stack">
-            <h3>Komponen produk</h3>
-            <div class="chips-row" id="users"></div>
-            <div class="sticker bubble" id="bubble"></div>
-            <div class="spec">
-              <div><b>Material</b><span>Keramik dengan lapisan akhir matte</span></div>
-              <div><b>Fungsi</b><span>Wadah minum sekaligus alat penyeduh</span></div>
-              <div><b>Konteks</b><span>Penggunaan harian di rumah dan tempat kerja</span></div>
-            </div>
-          </div>
+          <p class="takeaway">Atribut mudah dibersihkan memperoleh nilai prioritas tertinggi (1,212), diikuti stabil saat diletakkan (1,082) dan minim risiko tumpah (1,063); ketiganya berkategori One-dimensional. Pada atribut mudah dibersihkan, penilaian produk sebesar 3 masih di bawah produk pembanding sebesar 4, dengan target kepuasan 4.</p>
+        </div>
+        <div class="sticker">
+          <input class="find" id="find" placeholder="Cari atribut" aria-label="Cari atribut">
+          <ul class="rows" id="rows"></ul>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 3. SEGMENTASI -->
-    <section class="pane" id="segmen" data-title="Segmentasi Pelanggan">
-      <div class="wrap">
-        <div class="head"><h2>Segmentasi Pelanggan</h2><p>Delapan segmen pengguna dikelompokkan menurut profil dan kebutuhannya. Pilih satu segmen untuk melihat hambatan penggunaan dan atribut Kano yang terkait.</p></div>
-        <div class="two seg2">
-          <div id="segs"></div>
-          <div class="sticker" id="segPanel"></div>
-        </div>
-        <p class="note">Segmentasi mengacu pada tabel Target atau Sasaran dalam dokumen revisi. Kuesioner dengan 100 responden tidak memisahkan data menurut profil, sehingga keterkaitan segmen dengan atribut bersifat analitis dan perlu diverifikasi pada pengumpulan data berikutnya.</p>
-      </div>
-    </section>
-
-    <!-- 4. METODOLOGI -->
-    <section class="pane" id="proses" data-title="Metodologi">
-      <div class="wrap">
-        <div class="head"><h2>Metodologi</h2><p>Tahapan penyusunan House of Quality (HoQ), dari pengumpulan data hingga penentuan prioritas karakteristik teknis.</p></div>
-        <div class="steps" id="steps"></div>
-        <div class="sticker stepcard">
-          <div><h3 id="stepT"></h3><p id="stepP"></p><div class="formula" id="stepF" hidden></div></div>
-          <div class="nextbtns"><button id="prev" aria-label="Langkah sebelumnya">&larr;</button><button id="next" aria-label="Langkah berikutnya">&rarr;</button></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. KANO -->
-    <section class="pane" id="kano" data-title="Kebutuhan Konsumen">
-      <div class="wrap">
-        <div class="head row">
-          <div><h2>Kebutuhan Konsumen</h2><p>Klasifikasi Model Kano dan koefisien kepuasan Better dan Worse dari 11 atribut kebutuhan.</p></div>
-          <div class="tog" id="kanoTog" role="tablist"><button role="tab" data-v="tabel" aria-pressed="true">Rekapitulasi</button><button role="tab" data-v="peta" aria-pressed="false">Peta Better Worse</button></div>
-        </div>
-        <div id="kTabel" class="kview">
-          <div class="sticker ktable">
-            <div class="kh"><span>No</span><span>Atribut</span><span>Proporsi respons</span><span>Kategori</span><span>Better</span><span>Worse</span><span>B + |W|</span></div>
-            <div id="krows"></div>
-          </div>
-          <div class="klegend"><span><i class="lA"></i>Attractive</span><span><i class="lO"></i>One-dimensional</span><span><i class="lM"></i>Must-be</span><span><i class="lI"></i>Indifferent</span><span class="kn">Kategori Reverse dan Questionable tidak dihitung dalam koefisien.</span></div>
-        </div>
-        <div id="kPeta" class="kview" hidden>
-          <div class="two kmap">
-            <div class="sticker"><svg id="scatter" viewBox="0 0 460 360" role="img" aria-label="Diagram sebar Better terhadap Worse"></svg></div>
-            <div class="stack">
-              <div class="sticker" id="kdetail"></div>
-              <p class="note">Garis kuadran memakai rata rata Better 0,502 dan rata rata |Worse| 0,386. Titik bergaris putus menandai atribut yang kuadrannya berbeda dari kategori terbanyak.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. HOQ -->
-    <section class="pane" id="hoq" data-title="Prioritas Teknis">
-      <div class="wrap">
-        <div class="head"><h2>Prioritas Karakteristik Teknis (HOWs)</h2><p>Hasil perhitungan House of Quality untuk 13 karakteristik teknis, diurutkan menurut bobot relatif. Pilih satu karakteristik untuk melihat rinciannya.</p></div>
-        <div class="two hq">
-          <div id="bars"></div>
+  <section id="hoq">
+    <div class="wrap">
+      <div class="head"><h2>Prioritas Karakteristik Teknis (HOWs)</h2><p>Hasil perhitungan House of Quality untuk 13 karakteristik teknis. Pilih salah satu untuk melihat rinciannya.</p></div>
+      <div class="two">
+        <div><div id="bars"></div></div>
+        <div>
           <div class="sticker detail" id="detail"></div>
+          <button class="btn alt more" id="more">Tampilkan seluruh karakteristik</button>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 7. ARAH -->
-    <section class="pane" id="arah" data-title="Fokus Pengembangan">
-      <div class="wrap">
-        <div class="head"><h2>Fokus Pengembangan</h2><p>Disusun dari prioritas teknis pada House of Quality dan rekomendasi pada Bab IV laporan.</p></div>
-        <div class="dirs" id="dirs"></div>
-      </div>
-    </section>
+  <section class="alt" id="arah">
+    <div class="wrap">
+      <div class="head"><h2>Fokus Pengembangan</h2><p>Disusun dari prioritas teknis pada House of Quality dan rekomendasi pada Bab IV laporan.</p></div>
+      <div class="dirs" id="dirs"></div>
+    </div>
+  </section>
 
-    <!-- 8. KOLEKSI -->
-    <section class="pane" id="koleksi" data-title="Varian Warna">
-      <div class="wrap">
-        <div class="head"><h2>Varian Warna</h2><p>Empat varian sebagai eksplorasi visual terkait karakteristik H8, jumlah pilihan warna.</p></div>
-        <div class="shelf" id="shelf"></div>
-      </div>
-    </section>
+  <section id="koleksi">
+    <div class="wrap">
+      <div class="head"><h2>Varian Warna</h2><p>Empat varian sebagai eksplorasi visual terkait karakteristik H8, jumlah pilihan warna.</p></div>
+      <div class="shelf" id="shelf"></div>
+    </div>
+  </section>
 
-    <!-- 9. PROTOTYPE -->
-    <section class="pane proto-sec" id="prototype" data-title="Prototype 3D">
-      <div class="wrap proto">
-        <div class="head"><h2>Prototype 3D</h2><p>Model digital produk. Seret untuk memutar dan gulir untuk memperbesar.</p></div>
-        <div class="stage-box">
-          <div id="stage" aria-label="Model 3D mug, putar dengan menyeret"></div>
-          <div class="hint" id="hint">Seret untuk memutar</div>
-          <div class="views" id="views">
-            <button data-v="iso" class="on">Perspektif</button><button data-v="front">Depan</button><button data-v="side">Samping</button><button data-v="top">Atas</button><button data-v="bottom">Bawah</button>
-          </div>
-        </div>
-        <div class="controls">
-          <div class="swatches" id="swatches"></div>
-          <div class="toggles">
-            <button id="tLid" aria-pressed="false">Angkat tutup</button>
-            <button id="tTea" aria-pressed="true">Tampilkan teh</button>
-            <button id="tCut" aria-pressed="false">Potongan</button>
-            <button id="tSpin" aria-pressed="false">Putar otomatis</button>
-          </div>
+  <section class="proto-sec" id="prototype">
+    <div class="wrap">
+      <div class="head"><h2>Prototype 3D</h2><p>Model digital produk. Seret untuk memutar dan gulir untuk memperbesar.</p></div>
+      <div class="stage-box">
+        <div id="stage" aria-label="Model 3D mug, putar dengan menyeret"></div>
+        <div class="hint" id="hint">Seret untuk memutar</div>
+        <div class="views" id="views">
+          <button data-v="iso" class="on">Perspektif</button><button data-v="front">Depan</button><button data-v="side">Samping</button><button data-v="top">Atas</button><button data-v="bottom">Bawah</button>
         </div>
       </div>
-    </section>
+      <div class="controls">
+        <div class="swatches" id="swatches"></div>
+        <div class="toggles">
+          <button id="tLid" aria-pressed="false">Angkat tutup</button>
+          <button id="tTea" aria-pressed="true">Tampilkan teh</button>
+          <button id="tCut" aria-pressed="false">Potongan</button>
+          <button id="tSpin" aria-pressed="false">Putar otomatis</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
+<footer>
+  <div class="l"><img src="assets/img/logo-teknik-industri.png" alt="Teknik Industri"><img src="assets/img/logo-uny.png" alt="UNY"></div>
+  <div class="cred">
+    <p>Disusun oleh Anggita Istiqomah, Novi Ardana, dan Adelina Situmorang</p>
+    <p>Dosen pengampu: Dr. Broto Widya Hartanto, S.T., M.M., M.Sc. dan Perdana Suteja Putra, S.T., M.T.</p>
+    <p>Program Studi Teknik Industri, Fakultas Teknik, Universitas Negeri Yogyakarta, 2026</p>
   </div>
-
-  <div class="pager">
-    <button class="pbtn" id="pPrev"><span aria-hidden="true">&larr;</span> Sebelumnya</button>
-    <div class="pmid"><span id="pCount">1 / 9</span><div class="pdots" id="pDots"></div></div>
-    <button class="pbtn go" id="pNext">Selanjutnya <span aria-hidden="true">&rarr;</span></button>
-  </div>
+</footer>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
